@@ -1,27 +1,42 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-zinc-50 px-6 py-16 text-zinc-900">
-      <section className="mx-auto max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600">
-          Note-Taking App
-        </p>
+    <main className="min-h-screen bg-zinc-50 px-6 py-10 text-zinc-900">
+      <section className="mx-auto max-w-4xl">
+        <header className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-semibold text-indigo-600">My Workspace</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight">My Notes</h1>
+          </div>
 
-        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-          Capture ideas. Share them securely.
-        </h1>
+        <Link href="/notes/new" className="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+          New Note </Link>
+        </header>
 
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-          Create, organize, and securely share your notes with expiring links.
-        </p>
+        <Card className="mt-10">
+          <CardHeader>
+            <CardTitle>Welcome to your notes</CardTitle>
+            <CardDescription>
+              Your notes will appear here after you create them.
+            </CardDescription>
+          </CardHeader>
 
-        <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-semibold">Coming in this assessment</h2>
-          <ul className="mt-4 space-y-2 text-zinc-600">
-            <li>• Create and manage personal notes</li>
-            <li>• Secure sign-in and protected notes</li>
-            <li>• Expiring share links with view counts</li>
-          </ul>
-        </div>
+          <CardContent>
+            <p className="text-sm text-zinc-600">
+              Start by creating your first note. Later, you can share it through
+              a secure expiring link.
+            </p>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );
